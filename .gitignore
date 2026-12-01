@@ -5,3 +5,4 @@ __pycache__/
 bookstore.db
 .env
 .venv-tools/
+.DS_Store

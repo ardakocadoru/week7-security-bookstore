@@ -7,7 +7,7 @@ in the header of `main.py` — that's your answer key.
 ## Setup
 ```bash
 pip install -r requirements.txt
-pytest                      # 3 tests should pass
+pytest                      # 17 tests should pass
 uvicorn main:app --reload   # http://localhost:8000  (docs at /docs)
 ```
 
@@ -22,9 +22,12 @@ export ALLOWED_ORIGINS="http://localhost:8000"
 
 ## Scan
 ```bash
-semgrep scan --config auto
+./scan.sh after          # Semgrep (registry rulesets + semgrep-rules/local.yml), gitleaks, pip-audit
+python injection_eval.py after   # prompt-injection evaluation against llama3.1:8b
 ```
-Scan the backend code, `static/index.html`, `requirements.txt`, and config for secrets.
+`--config auto` needs Semgrep metrics turned on, so `scan.sh` names the rulesets explicitly.
+pip-audit runs from its own environment: `python3 -m venv .venv-tools && .venv-tools/bin/pip install pip-audit`.
+See [`writeup.md`](writeup.md) for the findings, the fixes and the prompt-injection results.
 
 ## Endpoints
 - `GET /books?q=...`, `GET /books/{id}`
