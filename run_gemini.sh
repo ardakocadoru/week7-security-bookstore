@@ -7,7 +7,8 @@ cd "$(dirname "$0")"
 for prompt in docs/gemini/0*.md; do
   name="$(basename "$prompt" .md)"
   echo "=== Gemini CLI: $name"
-  gemini --approval-mode auto_edit -p "$(cat "$prompt")" 2>&1 | tee "docs/gemini/$name.output.txt"
+  # This folder is new to Gemini CLI, so trust it explicitly for these headless runs.
+  GEMINI_CLI_TRUST_WORKSPACE=true gemini --approval-mode auto_edit -p "$(cat "$prompt")" 2>&1 | tee "docs/gemini/$name.output.txt"
   git add -A
   git commit -q -m "Gemini CLI fix: $name" || echo "(no changes for $name)"
 done
