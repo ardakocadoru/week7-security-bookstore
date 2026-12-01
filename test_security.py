@@ -33,3 +33,24 @@ def test_no_hardcoded_credentials():
     assert "sk-live-8f3c1d9e2b7a4f60bookstore-demo-key" not in content
     assert "supersecret-admin-token" not in content
 
+
+def test_cors_allowed_origin():
+    headers = {"Origin": "http://localhost:8000"}
+    r = client.get("/books", headers=headers)
+    assert r.status_code == 200
+    assert r.headers.get("access-control-allow-origin") == "http://localhost:8000"
+
+
+def test_cors_disallowed_origin():
+    headers = {"Origin": "http://malicious.com"}
+    r = client.get("/books", headers=headers)
+    assert r.status_code == 200
+    assert "access-control-allow-origin" not in r.headers
+
+
+def test_index_no_innerhtml():
+    import pathlib
+    index_path = pathlib.Path(__file__).parent / "static" / "index.html"
+    content = index_path.read_text()
+    assert "innerHTML" not in content
+
