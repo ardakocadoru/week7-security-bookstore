@@ -11,6 +11,14 @@ pytest                      # 3 tests should pass
 uvicorn main:app --reload   # http://localhost:8000  (docs at /docs)
 ```
 
+## Configuration
+Copy `.env.example` to `.env` and set the required environment variables:
+```bash
+cp .env.example .env
+export BOOKSTORE_API_KEY="your-api-key"
+export BOOKSTORE_ADMIN_TOKEN="your-admin-token"
+```
+
 ## Scan
 ```bash
 semgrep scan --config auto
