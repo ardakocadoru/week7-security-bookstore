@@ -12,7 +12,7 @@
       const res = await fetch('/reviews/' + bookId);
       const reviews = await res.json();
       const box = document.getElementById('reviews');
-      box.innerHTML = '';
+      box.replaceChildren();
       reviews.forEach(t => {
         const p = document.createElement('p');
         p.textContent = t;
