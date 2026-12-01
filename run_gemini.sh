@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 : "${GEMINI_API_KEY:?Set GEMINI_API_KEY first}"
 model="${GEMINI_MODEL:-gemini-3.5-flash-lite}"  # the default model was returning 503 (overloaded)
-for prompt in docs/gemini/0*.md; do
+# Optional argument: a prompt number such as 06, to run only that prompt.
+for prompt in docs/gemini/${1:-0}*.md; do
   name="$(basename "$prompt" .md)"
   echo "=== Gemini CLI ($model): $name"
   # This folder is new to Gemini CLI, so trust it explicitly for these headless runs.
