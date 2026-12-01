@@ -1,7 +1,6 @@
-# NOTE: `requests` is intentionally pinned to an OLD version so your SCA / dependency
-# scan has something to flag. Do not "fix" it until the assignment asks you to.
+# Pinned to a secure version (2.34.2) to resolve known SCA vulnerabilities.
 fastapi
 uvicorn
 httpx
 pytest
-requests==2.25.1
+requests==2.34.2
