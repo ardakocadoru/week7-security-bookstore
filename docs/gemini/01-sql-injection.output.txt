@@ -1,0 +1,7 @@
+Ripgrep is not available. Falling back to GrepTool.
+I have fixed the SQL injection vulnerability in `GET /books` (`main.py` line 102) by switching from an f-string query construction to a parameterized query with a `?` placeholder and parameter tuple containing the `%` wildcards. 
+
+Additionally, I created `test_security.py` with the requested test cases verifying:
+1. Normal search functionality still works.
+2. The classic `' OR '1'='1` payload safely returns no books instead of all books.
+3. Queries with single quotes (e.g. `O'Reilly`) execute successfully without causing a server error.
