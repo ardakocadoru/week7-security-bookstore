@@ -1,0 +1,33 @@
+# Local rules for gaps the registry rulesets left in this repo (see writeup.md).
+rules:
+  - id: hardcoded-credential-assignment
+    message: >-
+      A string literal is assigned to a credential-like name ($NAME). Secrets in source
+      end up in git history and in every clone. Read it from the environment instead.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+    patterns:
+      - pattern: $NAME = "$VALUE"
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(api_?key|secret|token|passw(or)?d).*
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: .{8,}
+
+  - id: innerhtml-assignment
+    message: >-
+      Assigning to innerHTML parses the string as HTML. If any part comes from the server
+      or the user, a stored <script> or onerror= payload runs (XSS). Use textContent or
+      build nodes with createElement.
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.html", "*.js"]
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    pattern: $EL.innerHTML = $X
