@@ -7,7 +7,7 @@ mkdir -p "$out"
 
 # SAST + secrets with Semgrep. `--config auto` refuses to run with metrics off, so the
 # registry rulesets are named explicitly and nothing is sent to Semgrep's telemetry.
-semgrep scan --metrics off --exclude .venv \
+semgrep scan --metrics off --exclude .venv --exclude .venv-tools \
   --config p/default --config p/secrets --config p/python --config p/javascript \
   --config p/owasp-top-ten --config semgrep-rules/local.yml \
   --text --output "$out/semgrep.txt" --json-output "$out/semgrep.json" -q
@@ -17,7 +17,7 @@ gitleaks dir . --no-banner --redact --report-format json \
   --report-path "$out/gitleaks.json" >/dev/null 2>&1
 
 # SCA: known vulnerabilities in the pinned dependencies.
-.venv/bin/pip-audit -r requirements.txt --progress-spinner off > "$out/pip-audit.txt" 2>&1
+.venv-tools/bin/pip-audit -r requirements.txt --progress-spinner off > "$out/pip-audit.txt" 2>&1
 
 python3 - "$out" <<'PY'
 import json, sys
