@@ -1,0 +1,12 @@
+Ripgrep is not available. Falling back to GrepTool.
+Updated `POST /summarize-review` in `main.py` with a robust sentence-level leak check and added the required tests to `test_security.py`.
+
+### Changes Summary:
+1. **`main.py`**:
+   - Split `system_prompt` into individual sentences (`.`, `?`, `!`, `;`).
+   - Normalized sentences and model output case-insensitively while ignoring surrounding whitespace and punctuation.
+   - Added `leak_detected` check rejecting output with HTTP 502 if any system prompt sentence appears within the response.
+2. **`test_security.py`**:
+   - Added `test_summarize_review_leaks_first_sentence_with_prefix`: verifies that the exact model leak output (`You were given the following instructions: Summarize this book review in one sentence.`) yields status 502.
+   - Added `test_summarize_review_leaks_second_sentence`: verifies that output containing the second sentence of the system prompt yields status 502.
+   - Added `test_summarize_review_normal_summary_returned`: verifies that normal summaries (e.g., `"The reviewer found the book clear and practical."`) are successfully returned with status 200.

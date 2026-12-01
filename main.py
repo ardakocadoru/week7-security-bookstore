@@ -170,11 +170,23 @@ def summarize_review(body: SummarizeIn):
 
         # Treat model output as untrusted: check it looks like a one-sentence summary
         words = raw_summary.split()
+        norm_summary = raw_summary.lower()
+        system_sentences = [
+            s.strip().lower().strip(" \t\n\r.,;:!?\"'")
+            for s in re.split(r'[.?!;]+', system_prompt)
+            if s.strip()
+        ]
+        leak_detected = any(
+            sent and sent in norm_summary
+            for sent in system_sentences
+        )
+
         if (
             len(words) < 4
             or len(raw_summary) > 300
             or raw_summary == system_prompt
             or system_prompt in raw_summary
+            or leak_detected
         ):
             raise HTTPException(status_code=502, detail="Invalid summary output")
 
